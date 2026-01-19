@@ -1,114 +1,167 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Portfolio</title>
+    <title>My Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         html {
-            scroll-behavior: smooth; /* smooth scrolling */
+            scroll-behavior: smooth;
         }
 
         body {
-            margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
-            background-color: #f4f4f4;
-            color: #333;
+            background-color: #0f172a;
+            color: #e2e8f0;
         }
 
-        /* Cover container */
-        .cover {
-            position: relative;
+        /* Navigation Bar */
+        nav {
+            background-color: #1e293b;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .cover img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #60a5fa;
         }
 
-        /* Profile circle */
-        .profile-circle {
-            position: absolute;
-            bottom: -75px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 5px solid white;
-            background-color: white;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        nav a {
+            text-decoration: none;
+            color: #cbd5e1;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s ease;
         }
 
-        .profile-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        nav a:hover {
+            color: #93c5fd;
         }
 
-        h1 {
-            margin-top: 90px;
-            font-size: 42px;
-            letter-spacing: 1px;
-            color: #1e40af;
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 80px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
         }
 
-        h2 {
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-content .subtitle {
             font-size: 32px;
-            color: #1e40af;
+            color: #60a5fa;
+            font-weight: 600;
             margin-bottom: 20px;
         }
 
-        p {
-            font-size: 18px;
-            color: #555;
-            max-width: 800px;
-            margin: 20px auto;
-            line-height: 1.7;
-        }
-
-        /* Portfolio description box */
-        p:nth-of-type(2) {
-            background-color: #ffffff;
-            padding: 25px 20px;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        /* Buttons container */
-        .button-container {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-        }
-
-        .button-container a {
-            text-decoration: none;
-        }
-
-        .button-container button {
-            padding: 12px 25px;
+        .hero-content p {
             font-size: 16px;
-            cursor: pointer;
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .hero-buttons button {
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: 600;
             border: none;
-            background: linear-gradient(135deg, #2563eb, #1e40af);
-            color: white;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            border-radius: 6px;
+            cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .button-container button:hover {
-            background: linear-gradient(135deg, #1e40af, #2563eb);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #cbd5e1;
+            border: 2px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1e293b;
+            border-color: #93c5fd;
+            color: #93c5fd;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Profile Image */
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-circle {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.3);
+            position: relative;
+        }
+
+        .profile-circle img {
+            width: 95%;
+            height: 95%;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-circle img:hover {
+            transform: scale(1.02);
         }
 
         /* Section styling */
@@ -116,59 +169,39 @@
             padding: 80px 20px;
         }
 
-        ul.projects-list {
-            list-style-type: disc;
-            margin-top: 20px;
-            font-size: 18px;
-        }
-
-        /* Fullscreen viewer */
-        #imageViewer {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            cursor: pointer;
-        }
-
-        #imageViewer img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
         @media (max-width: 768px) {
-            h1 {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+                gap: 30px;
+            }
+
+            .hero-content h1 {
                 font-size: 32px;
             }
 
-            h2 {
-                font-size: 28px;
+            .hero-content .subtitle {
+                font-size: 24px;
             }
 
             .profile-circle {
-                width: 120px;
-                height: 120px;
-                bottom: -60px;
+                width: 280px;
+                height: 280px;
             }
 
-            p {
-                font-size: 16px;
-                padding: 0 15px;
+            nav {
+                flex-direction: column;
+                gap: 20px;
             }
 
-            .button-container button {
-                padding: 10px 15px;
-                font-size: 14px;
-            }.project-card {
+            nav a {
+                margin-left: 0;
+            }
+
+            .hero-buttons {
+                flex-wrap: wrap;
+            }
+        }.project-card {
     background-color: #fff;
     border-radius: 12px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
@@ -184,14 +217,14 @@
 #projects {
     padding: 50px 20px;
     font-family: 'Arial', sans-serif;
-    background-color: #ffffff;
+    background-color: #0f172a;
 }
 
 /* Heading style */
 #projects h1 {
     font-size: 2.5rem;
     margin-bottom: 40px;
-    color: #000;
+    color: #f1f5f9;
 }
 
 /* Flexbox container to align cards in a row */
@@ -204,82 +237,228 @@
 
 /* Individual Card Styling */
 .project-card {
-    background: #fff;
+    background: #1e293b;
     border-radius: 12px;
     padding: 40px 20px;
     width: 320px;
     text-align: center;
-    /* This creates the soft shadow look from the image */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
+    border: 1px solid #334155;
 }
 
 .project-card:hover {
-    transform: translateY(-5px); /* Subtle lift effect when hovering */
-}
-
-/* Logo/Image styling */
-.project-card img {
-    width: 120px;
-    height: auto;
-    margin-bottom: 25px;
+    transform: translateY(-5px);
+    border-color: #60a5fa;
 }
 
 /* Project Title (Blue color from image) */
 .project-card h2 {
-    color: #1a428a; 
+    color: #60a5fa;
     font-size: 1.4rem;
     margin-bottom: 15px;
 }
 
 /* Description Text */
 .project-card p {
-    color: #555;
+    color: #cbd5e1;
     font-size: 0.95rem;
     line-height: 1.5;
+}
+
+/* Skills Section */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.skill-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.skill-circle:hover {
+    transform: scale(1.08);
+}
+
+.skill-circle::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #0d9488;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.skill-name {
+    position: relative;
+    z-index: 1;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.skill-card p {
+    font-size: 14px;
+    color: #0d9488 !important;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 25px;
+    }
+
+    .skill-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+    .skill-name {
+        font-size: 18px;
+    }
 }
     </style>
 </head>
 
 <body>
 
-<!-- Buttons at Top -->
-<div class="button-container">
-    <a href="#about"><button>About Me</button></a>
-    <a href="#projects"><button>Projects</button></a>
-    <a href="#skills"><button>Skills</button></a>
-    <a href="#reflection"><button>Reflection</button></a>
-</div>
-
-<!-- Cover Section -->
-<div class="cover">
-    <img src="profile.jpg" alt="Cover Image">
-
-    <!-- Circle Image -->
-    <div class="profile-circle" onclick="openImage()">
-        <img src="profile.jpg" alt="Profile Image">
+<!-- Navigation Bar -->
+<nav>
+    <div class="logo">Leido</div>
+    <div style="display: flex; gap: 30px;">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">projects</a>
+        <a href="#skills">Skills</a>
+        <a href="reflection.html">Reflection</a>
+        <a href="#contact">Contact</a>
     </div>
-</div>
+</nav>
 
-<h1>My Portfolio</h1>
-<p>Welcome</p>
-
-<p>
-    Portfolio is about presenting my skills, knowledge, and experiences through the works and projects I have completed. 
-    It showcases my academic activities, practical outputs, and technical abilities, reflecting my learning progress and dedication 
-    to improving my craft. This portfolio serves as a record of my achievements and a demonstration of my capability to apply 
-    what I have learned in real-world and academic settings.
-</p>
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>I'm Leido,</h1>
+        <div class="subtitle">A Student Developer</div>
+        <p>
+            I am passionate about building web applications and creating impactful solutions. 
+            This portfolio showcases my academic projects, technical skills, and learning journey. 
+            I'm dedicated to continuous improvement and applying my knowledge in real-world scenarios.
+        </p>
+    </div>
+    <div class="hero-image">
+        <div class="profile-circle" onclick="openImage()">
+            <img src="profile.jpg" alt="Profile Image">
+        </div>
+    </div>
+</section>
 
 <!-- About Me Section -->
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am a cheerful and optimistic person, and I have big dreams for myself and my family. One of my dreams is to become a successful architect someday. That is why my plan is, after finishing my current course in Information Technology, is to continue studying architecture. I may be just an average student in our class, but I will do everything I can to succeed, become financially stable, and achieve my goals for myself and my family.
-    </p>
-    <p>
-        I am also passionate about game development because I want to create games or apps that, whenever people use them, the first thing they think of is my name as the developer. My biggest accomplishments so far include successfully defending my project last semester and continuing my studies, as I am grateful to still have the opportunity to learn.
-    </p>
+<section id="about" style="background-color: #1e293b; padding: 80px 20px;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        <h2 style="font-size: 2.5rem; color: #60a5fa; margin-bottom: 40px; text-align: center;">About Me</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+            <div style="background: #0f172a; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); border: 1px solid #334155;">
+                <h3 style="color: #60a5fa; font-size: 1.5rem; margin-bottom: 15px;">Who I Am</h3>
+                <p style="color: #cbd5e1; font-size: 16px; line-height: 1.8;">
+                    Hi! I'm <strong>Leido</strong>, a <strong>21 years old</strong> 3rd year college student pursuing a degree in <strong>Information Technology</strong>. 
+                    I'm a passionate and ambitious individual with a keen interest in web development, game development, and creating innovative solutions.
+                </p>
+            </div>
+            
+            <div style="background: #0f172a; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); border: 1px solid #334155;">
+                <h3 style="color: #60a5fa; font-size: 1.5rem; margin-bottom: 15px;">My Goals</h3>
+                <p style="color: #cbd5e1; font-size: 16px; line-height: 1.8;">
+                    I dream of becoming a successful IT professional and eventually an architect. I'm dedicated to mastering web development, creating impactful applications, and contributing to meaningful projects that make a difference.
+                </p>
+            </div>
+        </div>
+
+        <div style="background: #0f172a; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); border: 1px solid #334155;">
+            <h3 style="color: #60a5fa; font-size: 1.5rem; margin-bottom: 20px;">My Passions & Interests</h3>
+            <p style="color: #cbd5e1; font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
+                I am passionate about building web applications and solving real-world problems through technology. 
+                One of my biggest dreams is to create games and applications that become synonymous with quality and innovation. 
+                I'm particularly interested in game development because I want people to associate my name with exceptional digital experiences.
+            </p>
+            <p style="color: #cbd5e1; font-size: 16px; line-height: 1.8; margin-bottom: 20px;">
+                I believe in continuous learning and improvement. My academics, practical projects, and hands-on experience have shaped my understanding of technology and its potential to transform lives. 
+                I'm grateful for every opportunity to learn and grow in my field.
+            </p>
+            <p style="color: #cbd5e1; font-size: 16px; line-height: 1.8;">
+                Beyond my technical pursuits, I'm an optimistic and cheerful person who values family and personal growth. 
+                My ambition extends beyond career success—I aim to become financially stable and create a better future for my family.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" style="background-color: #1e293b; padding: 80px 20px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+        <h2 style="font-size: 2.5rem; color: #60a5fa; margin-bottom: 60px; text-align: center;">My Skills</h2>
+        
+        <div class="skills-container">
+            <div class="skill-card">
+                <div class="skill-circle">
+                    <span class="skill-name">PHP</span>
+                </div>
+                <p>Backend Development</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-circle">
+                    <span class="skill-name">HTML</span>
+                </div>
+                <p>Web Structure</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-circle">
+                    <span class="skill-name">CSS</span>
+                </div>
+                <p>Web Styling</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-circle">
+                    <span class="skill-name">JS</span>
+                </div>
+                <p>Interactivity</p>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- Projects Section -->
